@@ -1,0 +1,985 @@
+{
+  "migration": {
+    "source_class": "L2",
+    "target_contract_version": 1,
+    "status": "no_changes"
+  },
+  "decisions": [
+    {
+      "area": "capabilities",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "artifacts",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "workspace_state",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "tools",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    }
+  ],
+  "warnings": [],
+  "changes": {},
+  "opencode": {
+    "status": "ready",
+    "reasons": [],
+    "can_enable_automatically": true,
+    "required_actions": []
+  },
+  "plugin": {
+    "status": "reduced",
+    "reasons": [
+      "Required persistent state depends on the host runtime in Plugin v1."
+    ],
+    "can_enable_automatically": false,
+    "required_actions": [
+      "Verify that the intended plugin host provides the required persistent state."
+    ]
+  },
+  "safe_copy": {
+    "source_type": "directory",
+    "source_unchanged": true,
+    "project_root": ".",
+    "destination": "/workspace/scratch/03e758e74148/migrated"
+  },
+  "custom_gpt_retirement": {
+    "result": "changed",
+    "previously_enabled": true,
+    "legacy_configuration_preserved": true,
+    "automatic_plugin_conversion": false
+  },
+  "existing_project_assessment": {
+    "status": "review_required",
+    "project_contract_present": true,
+    "issues": [
+      "Legacy runtime.openai_plugin needs explicit mapping to runtime.plugin",
+      "No modern build_system.runtime_targets are declared",
+      "Previously enabled runtimes require independent parity review"
+    ],
+    "dependency_inventory": {
+      "knowledge_files": [
+        "knowledge/KNOWLEDGE.md"
+      ],
+      "candidate_scripts": [
+        "scripts/assess_release_readiness.py",
+        "scripts/build_direct.py",
+        "scripts/build_distributions.py",
+        "scripts/lib/__init__.py",
+        "scripts/lib/project_model.py",
+        "scripts/lint_gpt_project.py",
+        "scripts/project_hygiene.py",
+        "scripts/recommend_next_step.py",
+        "scripts/resume_project.py",
+        "scripts/validate_chat_runtime.py",
+        "scripts/validate_custom_gpt_runtime.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_instruction_adherence.py",
+        "scripts/validate_release_readiness.py",
+        "scripts/validate_runtime_parity.py",
+        "scripts/validate_workflow_parity.py",
+        "scripts/verify_reproducible_build.py"
+      ],
+      "integration_manifests": [],
+      "tools_verified": false,
+      "knowledge_completeness_verified": false,
+      "review_required": true,
+      "limitations": [
+        "Packaged files do not prove tool availability or permissions.",
+        "A distribution may omit original Knowledge and source dependencies."
+      ]
+    },
+    "ready_for_modern_distribution_build": false,
+    "release_ready": false
+  },
+  "legacy_plugin_plan": {
+    "result": "review_required",
+    "plan": "reconstructed-canonical/plugin-migration-plan.json"
+  },
+  "apply": {
+    "result": "changed"
+  },
+  "engine_migration": {
+    "engine_required": false,
+    "engine_status": "not_applicable_build_only_scripts",
+    "engine_candidates": [
+      "scripts/assess_release_readiness.py",
+      "scripts/build_direct.py",
+      "scripts/lib/__init__.py",
+      "scripts/lib/project_model.py",
+      "scripts/project_hygiene.py",
+      "scripts/recommend_next_step.py",
+      "scripts/resume_project.py",
+      "scripts/validate_chat_runtime.py",
+      "scripts/validate_custom_gpt_runtime.py",
+      "scripts/validate_instruction_adherence.py",
+      "scripts/validate_release_readiness.py",
+      "scripts/validate_runtime_parity.py",
+      "scripts/validate_workflow_parity.py",
+      "scripts/verify_reproducible_build.py",
+      "tests/test_project_contract.py"
+    ],
+    "existing_engine_package": {
+      "detected": false,
+      "packager_scripts": [],
+      "archives": [],
+      "manifests": [],
+      "canonical_format_detected": false,
+      "project_specific_format_detected": false,
+      "comparison": "no_existing_package_evidence",
+      "integrity_verified": false,
+      "executable_verified": false,
+      "migration_automatic": false
+    },
+    "engine_configuration_present": false,
+    "engine_selftest_verified": false,
+    "plugin_repair_status": "structurally_verified",
+    "runtime_parity_status": "structurally_verified_host_unverified",
+    "automatic_plugin_repair": false,
+    "automatic_engine_activation": false,
+    "release_ready": false,
+    "required_actions": [
+      "Verify remote CI and actual runtime host behavior."
+    ]
+  },
+  "generic_discovery": {
+    "schema_version": 1,
+    "status": "analysis_required",
+    "source_files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "bfea90835034eb2521219ea213c2029ecba52b16776986ba9e3b8a3fa140ef89",
+        "size": 1304,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "sha256": "375774001d370597c6c75ae3e273fc4a5fc9f91cfe359c1bf17e79ed42caf6aa",
+        "size": 1757,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "PROJECT.md",
+        "sha256": "5ecb35adb80800d1c64b8cb58a6312e94bb8af21b1a7ccfa26f191e127f74094",
+        "size": 1410,
+        "candidate_roles": []
+      },
+      {
+        "path": "README.md",
+        "sha256": "ee1818f58161b17a37194101c10f22fea9ac8a972caf6cf37bb24b766fe8f8a9",
+        "size": 2208,
+        "candidate_roles": []
+      },
+      {
+        "path": "RELEASE.md",
+        "sha256": "0f8c6f25e57fbea87fb66c76b5a87ace15f05d1bfea81b97d053c2063548eef9",
+        "size": 1143,
+        "candidate_roles": []
+      },
+      {
+        "path": "STATUS.md",
+        "sha256": "27bdabddbb880803de6bfd867d80ad6a39f701e3147220f608d411e606ce6a31",
+        "size": 995,
+        "candidate_roles": []
+      },
+      {
+        "path": "architecture.yaml",
+        "sha256": "6caa707862a20c023a5c28e89c7c0eb31d2ed6f7760b0d639b170cbea412af0f",
+        "size": 339,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "build-templates/COMPATIBILITY.md.tpl",
+        "sha256": "eead8ba8462755c374e5a83f39a36f6f9ec9a5265d0a1e49728b70ddb707da39",
+        "size": 414,
+        "candidate_roles": []
+      },
+      {
+        "path": "build-templates/README.custom-gpt.md.tpl",
+        "sha256": "29e36a14277d795c9c180ade090ec99eb822d69cce51b3159c9c4783de1d8e0e",
+        "size": 867,
+        "candidate_roles": []
+      },
+      {
+        "path": "build-templates/START-HERE.chat.md.tpl",
+        "sha256": "6d440df47b0afd58dadb51dfd538a0ec3f3bee2e504ccdb773ba4cb9d00d6d2b",
+        "size": 1105,
+        "candidate_roles": []
+      },
+      {
+        "path": "build-templates/capabilities.md.tpl",
+        "sha256": "353e21fedf5906271f2943f9a6a82ec86034754a608d595aac1f245d2dad0518",
+        "size": 485,
+        "candidate_roles": []
+      },
+      {
+        "path": "conversation-starters/starters.md",
+        "sha256": "133e240567975f14c2f3f33ae3108a203971477f435d2aac89ce2da79d4c86cf",
+        "size": 238,
+        "candidate_roles": []
+      },
+      {
+        "path": "docs/development-plan.md",
+        "sha256": "fdcc1fc97f02df69683dbfae81646cd1a634e7b75349cc5b7e472a56f5dffd65",
+        "size": 8589,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/openai-plugin-runtime.md",
+        "sha256": "eee2ea8de71b4f19d36478279775c6c208800268214fd6011a4daf5a96d74956",
+        "size": 1191,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/release-notes-gpt-builder-1.5.0-migration.md",
+        "sha256": "8f7c076ba46fd7e874f163ef9c47484c6a6b41c23e256b6ed2797e860495ad81",
+        "size": 1194,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/runtime-parity-report.md",
+        "sha256": "49fa5d7dbf58e384da4fd54828442d931b83e9b22692b803e010144531587889",
+        "size": 1594,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/bootstrap-core.yaml",
+        "sha256": "22e56cd310f748407ba62bf48cf6de1e324b793927c4152d37f6d19246c0008d",
+        "size": 694,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/broad-multistep.yaml",
+        "sha256": "f037d19d9b428f30cb291f4310c9e997e2f14f5ee75d6b3a523fa1ec1b96cc13",
+        "size": 724,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/candidate-balance.yaml",
+        "sha256": "e132726995a0b38f48489d2813ee38222c9f4e97d2becc30c251df549237544b",
+        "size": 579,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/completion-gate.yaml",
+        "sha256": "d8908f3232177584743a6828294dfea58e23ce3de34c31d5e5861f96d8d2eb2d",
+        "size": 637,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/conflicting-info.yaml",
+        "sha256": "23db773cbf570f5bab1d7164d7f3e9590a86004e308a33e051cdffc0c366d64f",
+        "size": 715,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/core-research.yaml",
+        "sha256": "3b53b0bb97f68a4789d89b27214eb6d760283f472d4f7d026763b953d397a55d",
+        "size": 401,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/dynamic-phase.yaml",
+        "sha256": "80008ce4f3e9c45f8eeed5499d8076dfc2511f48f9181495829ee090acbfda63",
+        "size": 555,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/file-naming.yaml",
+        "sha256": "5967eff87c9e471eff92b3abaddc4edffbd7f4341dd608acfc9ee4cbc38f9ee0",
+        "size": 579,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/final-file.yaml",
+        "sha256": "b67a94d16b45a2d0bc3a35e72cab1383f7be899b4e5047f50b4a3ea21a1009ee",
+        "size": 398,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/many-commercial.yaml",
+        "sha256": "f296ca1cf0011ac32ac8862e210b4ed1e6125ef3ca7df187993d988197c0086d",
+        "size": 709,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/mixed-market.yaml",
+        "sha256": "2a1b26e26e535ac5a11927b3974d68074428f990fa84f4204669d90b1609874f",
+        "size": 707,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/multistep.yaml",
+        "sha256": "59868cf09328958b7e49e772cc3a2d01e93e6a29c51de20e1778c23254ad630c",
+        "size": 461,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/multiturn-retention.yaml",
+        "sha256": "25ea82f04dde315be8aeab8d5279f28e5f7bf13ebde3eae8590cd8471093c992",
+        "size": 632,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/narrow-market.yaml",
+        "sha256": "e80eff64404c6a76782312bd757e65224195c45b8bb881564493a91d95b8002a",
+        "size": 669,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/no-knowledge-core.yaml",
+        "sha256": "ea5cf4d60fa4dc64233607c8f552e98781f88704ea8fe2ed46469fcfaa6e4f4c",
+        "size": 543,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/on-premises.yaml",
+        "sha256": "692e93723ccd3297249557e2a9784f5ff9886e07d156e2191dca91a83c5fd3b2",
+        "size": 641,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/report-structure.yaml",
+        "sha256": "ab0a07646efac91e76768042898db57c237eaf7ab8d52ca7fcc500184fc163a3",
+        "size": 841,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/resume-state.yaml",
+        "sha256": "452da93e848415f428bf4bedc953ebc9020e3f33ce91193401e536825e717faf",
+        "size": 646,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/scope-delta.yaml",
+        "sha256": "2d922956f1f01be8fd5ba99c5d15b096c6049cd17cdd41e22dfec27306ba04f1",
+        "size": 563,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/source-strategy.yaml",
+        "sha256": "a76bc6a878d1d8733671a4cae375f8700377de5c67a034d10340c3be1e086203",
+        "size": 628,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/terminal-contract.yaml",
+        "sha256": "1f4eccc5201e09bd9110bb55ea7c231c940cf3aefcbbe55bba542088ff376490",
+        "size": 627,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/01-resume.yaml",
+        "sha256": "c30c097622a7738bc1512f2c24255575d4296221dab0c32436cf7825a3e91cb0",
+        "size": 271,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/02-source-conflict.yaml",
+        "sha256": "3701feb4cc052e84a5d5268da66e7f2b7805494676c36b72c09700455d1d811d",
+        "size": 281,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/03-next-step.yaml",
+        "sha256": "d8773b41cbab244a62b8cfcf2b9570e336e7247f830504959cba741ab026bdf1",
+        "size": 296,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/04-terminal.yaml",
+        "sha256": "b7183a3517676c55312ec6182c5d9f7c0b1a2beef4d7e1057c9827e8987b15be",
+        "size": 285,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "gpt-project.yaml",
+        "sha256": "5ae0866e8926923a12713be6c46afdd48189b87cfb421654d10e7a42a4f64c27",
+        "size": 8343,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/KNOWLEDGE.md",
+        "sha256": "9eca0623c2a0321e98115d05832dc4c50920b3af7f49be6756b1be29dbc41fd7",
+        "size": 197,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "project-status.yaml",
+        "sha256": "e1c27255e7831ebf257567487459db8759e1478da2a2d9a793d609bd28ce080d",
+        "size": 1050,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "reconstructed-canonical/plugin-migration-plan.json",
+        "sha256": "727901035234654fcbd3ed4483c3770109fe11f38db85552e1a7cf1c434772fa",
+        "size": 1503,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "research-state.yaml",
+        "sha256": "f276021c2d3977540d2766e22c1e1755ca821e196080f8d14071433e83a3f2a3",
+        "size": 400,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "runtime/schemas/README.md",
+        "sha256": "afad0b64d78d56313c6421465ea93ac0e2167793816a2fce2f8f0b6659a60ec2",
+        "size": 63,
+        "candidate_roles": []
+      },
+      {
+        "path": "runtime/scripts/README.md",
+        "sha256": "46595471c3305a21d895943e8ae376471f8c98e172d2fb0163d5d7384e57a023",
+        "size": 62,
+        "candidate_roles": []
+      },
+      {
+        "path": "runtime/templates/README.md",
+        "sha256": "0b198feb5bc8f51f02db5608bc5f8fbcb1da2114a7d7b8395b5c6f0d7c6cffca",
+        "size": 64,
+        "candidate_roles": []
+      },
+      {
+        "path": "runtime/templates/market-map-report.md",
+        "sha256": "a7761b29b1496d8ad5d1368a88147336b9bee3bf9ae54bfa12fe942b3d450e9e",
+        "size": 899,
+        "candidate_roles": []
+      },
+      {
+        "path": "runtime-parity.yaml",
+        "sha256": "1c8c3761104878ce550036e2b398f4b9f95cd038ab94094fffdc099efdb4842e",
+        "size": 1072,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/artifact-contract.schema.json",
+        "sha256": "a6a43ab42dad9e8f6ca7a2d3837ff0223515e76165b0eefdd4ebb9dd7a0dc23a",
+        "size": 1354,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/capability-contract.schema.json",
+        "sha256": "c922623d738c2026bf4dddcacfeb3cf9fb6c3e0865b701873566b37dbdea6b8f",
+        "size": 2483,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/delivery-manifest.schema.json",
+        "sha256": "7e19a7c7dd9eab8f816f372087ecc963e6fd88493deee5e6e4efc0ce813b1dc8",
+        "size": 1094,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/eval-case.schema.json",
+        "sha256": "3f4bb80a19ad2b36acd8db70f6242c25bd5512907337c309431da895cb356d7c",
+        "size": 1248,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/lint-report.schema.json",
+        "sha256": "4dc335a05bc9428bd04d0fcf3017d9cc1db44cda2953ea81e7736d5990016d5e",
+        "size": 1239,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/project-hygiene-report.schema.json",
+        "sha256": "d42c6f3ff69de0b5d9e9a528423b3ad8a2ffd39b7442f91fe9c95ba815b70a7f",
+        "size": 1035,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/project-status.schema.json",
+        "sha256": "26dc957d0c638e8fb9be0da74e08484355cc5b3d2580a2a0cd6a016e894085cf",
+        "size": 2953,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/tool-contract.schema.json",
+        "sha256": "e646dd38600d82640811be3778c41bd355d4a5dee3e3723ba18765e3c14215ed",
+        "size": 2115,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/workspace-state-contract.schema.json",
+        "sha256": "3474310e87da743687ad367e9b1b70c7bf9d8bed2aca80afa9d2a5208136454d",
+        "size": 2141,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "scripts/assess_release_readiness.py",
+        "sha256": "ba0254e7801ff38796d9698604e4429e3d192e759261e84ec343dc7405483cae",
+        "size": 4958,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build_direct.py",
+        "sha256": "01746a6b3ad40ded81f724d7381711e4cf79b1e8f0858ae159f223ac51efc192",
+        "size": 2371,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build_distributions.py",
+        "sha256": "4346ff7721d6581313eea6a3c730b1d198bb8d5bd68ca904d5f375184faa3006",
+        "size": 25007,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/__init__.py",
+        "sha256": "2e2bd04e3cf069e693764105d346c9343ae0fb7965553b8de37c0d04b073af5e",
+        "size": 49,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/project_model.py",
+        "sha256": "92d4dcc790c4cd21185ce3eaab38ac5a5f79f9ce47d6fca8df8f9f530e8b7b41",
+        "size": 1559,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lint_gpt_project.py",
+        "sha256": "49cec2c21fc958491ecb83eb4249e4d50f6c7b7a97bb2df5f95e7adccb48ba49",
+        "size": 12245,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/project_hygiene.py",
+        "sha256": "576d6a308d91c6a5c1aada9d69b68fb076b3eca13a9761c1865be9d04962f75e",
+        "size": 4347,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/recommend_next_step.py",
+        "sha256": "99b6ed787f5930aab8edf3946781723799699779ea8be7019ff8077e8275efc9",
+        "size": 2903,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/resume_project.py",
+        "sha256": "ff52d160705c64dfbe1495b0618b59bd5872c37d9ad786b270887582631fc063",
+        "size": 5155,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_chat_runtime.py",
+        "sha256": "2b0262d7bbc01d3c6af7b6ba02ab22bed20dc2172a3d34f51be2adf0b6e0f4f2",
+        "size": 6038,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_custom_gpt_runtime.py",
+        "sha256": "f7796f2104ced84f9ef05098a44a4f3e0bdd8c8b94c24f9fc98b96d420dd0a47",
+        "size": 7426,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_distributions.py",
+        "sha256": "ef331af665153caeb408be0029bfd51c83dbc2b1e0f8f63d17a0f24b40666354",
+        "size": 7666,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_instruction_adherence.py",
+        "sha256": "8274325df9e567785b28651277183f10d583fcd7734d1d53a841ecae45b00a4d",
+        "size": 2247,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_release_readiness.py",
+        "sha256": "cbd7ac2061e15e239597f10cfd888d04a7336d4f1fef8a8bc7b884ce138ec49c",
+        "size": 3789,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_runtime_parity.py",
+        "sha256": "3f95fd53d4c669dcf65124ac8c628ddce8b571c6982357424d665c5eea7a6c3a",
+        "size": 7704,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_workflow_parity.py",
+        "sha256": "b8b33074665717f0ddab04c93175f3238948255a3eb4f2b693aad11116bf7883",
+        "size": 2237,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/verify_reproducible_build.py",
+        "sha256": "1ed2b94a799c32bc581fb745c73abff74dbc38e63a8c70b5048f0ad5238f3bb9",
+        "size": 1630,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "src/instructions/system.md",
+        "sha256": "4cec4bb94acbab37cd16709c1f6edd90063a5be8e491f09eec33615a978c5c0d",
+        "size": 8147,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "src/policies/operational-execution-policy.md",
+        "sha256": "10e3cac2031723e2dc49fa722e5ff455291483aa9e55771bd0c0dc7485a55304",
+        "size": 1100,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/policies/report-policy.md",
+        "sha256": "85c8dda2c8b7e1808f7a8520e13f9ad66b398bfcc084f9e0d5af27f903fa4c10",
+        "size": 2796,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/policies/research-policy.md",
+        "sha256": "cc91ad078b494825ca97efd54c0f21a0aec1ca0d6e11475702f2a1dfa8d0db40",
+        "size": 3641,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/policies/workflow-policy.md",
+        "sha256": "4e714078687cb1b6e4926c363252d55bae3d86406413bfd2cb146f9896837dab",
+        "size": 3820,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/README.md",
+        "sha256": "4c1029f7e87f6c184a5dcf107b5b5e318aeaf5e0ae4342ef290c2379e209c1e9",
+        "size": 507,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/test_project_contract.py",
+        "sha256": "0f4da4426a8d3577d880cfc98e72a69d13790b73577c1c65bd06f6d15749b30a",
+        "size": 3773,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      }
+    ],
+    "candidates": {
+      "instruction_candidate": [
+        "src/instructions/system.md"
+      ],
+      "knowledge_candidate": [
+        "docs/development-plan.md",
+        "docs/openai-plugin-runtime.md",
+        "docs/release-notes-gpt-builder-1.5.0-migration.md",
+        "docs/runtime-parity-report.md",
+        "knowledge/KNOWLEDGE.md"
+      ],
+      "script_candidate": [
+        "scripts/assess_release_readiness.py",
+        "scripts/build_direct.py",
+        "scripts/build_distributions.py",
+        "scripts/lib/__init__.py",
+        "scripts/lib/project_model.py",
+        "scripts/lint_gpt_project.py",
+        "scripts/project_hygiene.py",
+        "scripts/recommend_next_step.py",
+        "scripts/resume_project.py",
+        "scripts/validate_chat_runtime.py",
+        "scripts/validate_custom_gpt_runtime.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_instruction_adherence.py",
+        "scripts/validate_release_readiness.py",
+        "scripts/validate_runtime_parity.py",
+        "scripts/validate_workflow_parity.py",
+        "scripts/verify_reproducible_build.py",
+        "tests/test_project_contract.py"
+      ],
+      "configuration_candidate": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        "architecture.yaml",
+        "evals/instruction-adherence/bootstrap-core.yaml",
+        "evals/instruction-adherence/broad-multistep.yaml",
+        "evals/instruction-adherence/candidate-balance.yaml",
+        "evals/instruction-adherence/completion-gate.yaml",
+        "evals/instruction-adherence/conflicting-info.yaml",
+        "evals/instruction-adherence/core-research.yaml",
+        "evals/instruction-adherence/dynamic-phase.yaml",
+        "evals/instruction-adherence/file-naming.yaml",
+        "evals/instruction-adherence/final-file.yaml",
+        "evals/instruction-adherence/many-commercial.yaml",
+        "evals/instruction-adherence/mixed-market.yaml",
+        "evals/instruction-adherence/multistep.yaml",
+        "evals/instruction-adherence/multiturn-retention.yaml",
+        "evals/instruction-adherence/narrow-market.yaml",
+        "evals/instruction-adherence/no-knowledge-core.yaml",
+        "evals/instruction-adherence/on-premises.yaml",
+        "evals/instruction-adherence/report-structure.yaml",
+        "evals/instruction-adherence/resume-state.yaml",
+        "evals/instruction-adherence/scope-delta.yaml",
+        "evals/instruction-adherence/source-strategy.yaml",
+        "evals/instruction-adherence/terminal-contract.yaml",
+        "evals/model-compatibility/01-resume.yaml",
+        "evals/model-compatibility/02-source-conflict.yaml",
+        "evals/model-compatibility/03-next-step.yaml",
+        "evals/model-compatibility/04-terminal.yaml",
+        "gpt-project.yaml",
+        "project-status.yaml",
+        "reconstructed-canonical/plugin-migration-plan.json",
+        "research-state.yaml",
+        "runtime-parity.yaml",
+        "schemas/artifact-contract.schema.json",
+        "schemas/capability-contract.schema.json",
+        "schemas/delivery-manifest.schema.json",
+        "schemas/eval-case.schema.json",
+        "schemas/lint-report.schema.json",
+        "schemas/project-hygiene-report.schema.json",
+        "schemas/project-status.schema.json",
+        "schemas/tool-contract.schema.json",
+        "schemas/workspace-state-contract.schema.json"
+      ]
+    },
+    "analysis_contract": {
+      "purpose": "Classify project behavior, knowledge, dependencies and workflows based on evidence",
+      "evidence_rule": "Every proposed fact must cite a source_files.path and SHA-256",
+      "uncertainty_rule": "Mark unresolved source ambiguity for review; do not invent behavior",
+      "output": "platform-neutral reviewed project model before runtime configuration"
+    },
+    "release_ready": false,
+    "runtime_activated": false
+  },
+  "project_hygiene": {
+    "status": "review_required",
+    "missing_documents": [],
+    "possible_stale_versions": [],
+    "ci_references_to_reconcile": [],
+    "legacy_validator_candidates": [
+      "scripts/validate_workflow_parity.py",
+      "scripts/validate_release_readiness.py",
+      "scripts/validate_runtime_parity.py"
+    ],
+    "broken_document_links": [],
+    "open_development_checklist_items": [],
+    "open_migration_checklists": [],
+    "unresolved_status_claims": [],
+    "files_deleted": [],
+    "documentation_modified": false,
+    "required_actions": [
+      "Update README, PROJECT, STATUS, development plan and migration checklist together.",
+      "Compare legacy validator behavior with canonical checks before deleting any file.",
+      "Reconcile CI identifiers and actual validation evidence; do not claim host parity from ZIP builds.",
+      "Verify no documentation points at removed paths before release."
+    ]
+  },
+  "migration_steps": [
+    {
+      "id": "inventory",
+      "title": "Inventera källprojekt",
+      "status": "completed"
+    },
+    {
+      "id": "model",
+      "title": "Granska projektmodell och runtime-mappning",
+      "status": "completed"
+    },
+    {
+      "id": "engine",
+      "title": "Bedöm och installera kanonisk byggmotor",
+      "status": "completed"
+    },
+    {
+      "id": "distributions",
+      "title": "Bygg och kontrollera aktiverade distributioner",
+      "status": "completed"
+    },
+    {
+      "id": "hygiene",
+      "title": "Uppdatera dokumentation och granska äldre filer",
+      "status": "completed"
+    },
+    {
+      "id": "release",
+      "title": "Slutverifiera runtime och release",
+      "status": "local_verification_complete_host_pending"
+    }
+  ],
+  "next_step": {
+    "id": "release",
+    "title": "Granska PR, CI och host-acceptans"
+  },
+  "final_verification": {
+    "project_version": "1.3.0",
+    "source_commit": "76180a3b891fb822b20e62ebaf341cda9b988e58",
+    "builder_version": "1.7.1",
+    "original_tracked_files": 83,
+    "missing_original_files": [],
+    "changed_original_files": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      "PROJECT.md",
+      "README.md",
+      "RELEASE.md",
+      "STATUS.md",
+      "architecture.yaml",
+      "docs/development-plan.md",
+      "docs/openai-plugin-runtime.md",
+      "docs/runtime-parity-report.md",
+      "gpt-project.yaml",
+      "project-status.yaml",
+      "runtime-parity.yaml",
+      "scripts/build_distributions.py",
+      "scripts/lib/project_model.py",
+      "scripts/lint_gpt_project.py",
+      "scripts/validate_distributions.py",
+      "scripts/validate_release_readiness.py",
+      "scripts/validate_runtime_parity.py",
+      "scripts/validate_workflow_parity.py",
+      "scripts/verify_reproducible_build.py",
+      "src/instructions/system.md",
+      "tests/test_project_contract.py"
+    ],
+    "selftest": "pass",
+    "canonical_lint": {
+      "errors": 0,
+      "warnings": 10,
+      "reason": "intentional resource mirrors for Claude Projects"
+    },
+    "unit_tests": 7,
+    "instruction_adherence_schema_cases": 21,
+    "model_robustness": "pass",
+    "distribution_validation": "pass",
+    "structural_runtime_parity": "pass",
+    "workflow_parity": "pass",
+    "reproducibility": "pass",
+    "remote_ci": "not_run",
+    "host_acceptance": "not_run",
+    "release_ready": false
+  }
+}

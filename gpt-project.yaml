@@ -5,6 +5,7 @@ project:
   language: sv
   description: Aktuell, källbaserad kartläggning av kommersiella och open source-produkter
     utifrån produkttyp eller behov.
+  version: 1.3.0
 analysis:
   profile: workflow_research_heavy
   source: user-idea-2026-09-16
@@ -14,24 +15,43 @@ analysis:
     - runtime_id: chatgpt_chat
       suitability: ready
       activate_by_default: true
-      reason: Webbresearch, filskapande och flerstegsarbete stöds direkt i Chat-runtime.
-    - runtime_id: chatgpt_custom
-      suitability: reduced
-      activate_by_default: true
-      reason: Kärnflödet stöds när Web Search och Code Interpreter/Data Analysis är aktiverade.
+      reason: Kanoniskt beteende och resurser kan paketeras; aktuell webbresearch,
+        filskapande och persistent state kräver värdmiljöstöd. Funktionell host-acceptans
+        återstår.
     - runtime_id: claude_project
       suitability: reduced
-      activate_by_default: false
-      reason: Instruktion och Knowledge kan paketeras men research-, state- och filslutleveransparitet är inte verifierad.
+      activate_by_default: true
+      reason: Kanoniskt beteende och resurser kan paketeras; aktuell webbresearch,
+        filskapande och persistent state kräver värdmiljöstöd. Funktionell host-acceptans
+        återstår.
+    - runtime_id: claude_skills
+      suitability: reduced
+      activate_by_default: true
+      reason: Kanoniskt beteende och resurser kan paketeras; aktuell webbresearch,
+        filskapande och persistent state kräver värdmiljöstöd. Funktionell host-acceptans
+        återstår.
+    - runtime_id: claude_plugin
+      suitability: reduced
+      activate_by_default: true
+      reason: Kanoniskt beteende och resurser kan paketeras; aktuell webbresearch,
+        filskapande och persistent state kräver värdmiljöstöd. Funktionell host-acceptans
+        återstår.
     - runtime_id: opencode
       suitability: reduced
-      activate_by_default: false
-      reason: Workspace och lokal exekvering passar, men aktuell webbresearch och filslutleverans är miljöberoende.
+      activate_by_default: true
+      reason: Kanoniskt beteende och resurser kan paketeras; aktuell webbresearch,
+        filskapande och persistent state kräver värdmiljöstöd. Funktionell host-acceptans
+        återstår.
     - runtime_id: openai_plugin
       suitability: ready
       activate_by_default: true
-      reason: Skills-first kan bära canonical researchmetodik, policies och state-template när hosten erbjuder webbresearch, skrivbar filyta, code execution och persistent state.
-
+      reason: Kanoniskt beteende och resurser kan paketeras; aktuell webbresearch,
+        filskapande och persistent state kräver värdmiljöstöd. Funktionell host-acceptans
+        återstår.
+    - runtime_id: chatgpt_custom
+      suitability: reduced
+      activate_by_default: false
+      reason: Historiskt mål, avvecklat i aktuell byggstandard.
 model_robustness:
   level: stateful
   design_target: simpler_and_stronger_llms
@@ -69,7 +89,6 @@ knowledge_architecture:
   canonical_root: knowledge
   custom_gpt:
     priority: []
-
 capabilities:
   contract_version: 1
   schema: schemas/capability-contract.schema.json
@@ -95,7 +114,6 @@ capabilities:
       level: optional
     image_generation:
       level: not_required
-
 artifacts:
   contract_version: 1
   schema: schemas/artifact-contract.schema.json
@@ -126,7 +144,6 @@ artifacts:
       requirement: required
       persistence: persistent
       multiplicity: many
-
 workspace_state:
   contract_version: 1
   schema: schemas/workspace-state-contract.schema.json
@@ -143,16 +160,15 @@ workspace_state:
     format: yaml
     path: research-state.yaml
     conversation_fallback: true
-    description: Strukturerad researchstatus ska vara auktoritativ när filen finns; konversationen är fallback för äldre eller begränsade runtimes.
+    description: Strukturerad researchstatus ska vara auktoritativ när filen finns;
+      konversationen är fallback för äldre eller begränsade runtimes.
   runtime_preferences:
     chat: conversation_or_file
     agent: workspace_file
-
 tools:
   contract_version: 1
   schema: schemas/tool-contract.schema.json
   tools: []
-
 workflow:
   mode: explicit_state_machine
   policy: src/policies/operational-execution-policy.md
@@ -167,24 +183,35 @@ workflow:
   - validate_deterministically
   - correct_before_completion_on_failure
   - update_structured_status_after_pass
+  - rebuild_project_zip_when_required
   - recommend_next_step_from_actual_state
   states:
     idea_analysis:
-      next: [architecture]
+      next:
+      - architecture
     architecture:
-      next: [planning]
+      next:
+      - planning
     planning:
-      next: [implementation]
+      next:
+      - implementation
     implementation:
-      next: [validation]
+      next:
+      - validation
     validation:
-      next: [implementation, packaging]
+      next:
+      - implementation
+      - packaging
     packaging:
-      next: [release]
+      next:
+      - release
     release:
-      next: [maintenance]
+      next:
+      - maintenance
     maintenance:
-      next: [implementation, validation]
+      next:
+      - implementation
+      - validation
     blocked:
       control_state: true
     paused:
@@ -196,7 +223,7 @@ runtime:
     entrypoint: START-HERE.md
     start_here_template: build-templates/START-HERE.chat.md.tpl
   openai_plugin:
-    enabled: true
+    enabled: false
     role: peer_distribution
     mode: skills_first
     compatibility: ready_runtime_dependent
@@ -208,8 +235,9 @@ runtime:
     persistent_state: required_host_runtime
     mcp_generated: false
     script_resources: none
+    migration_note: Historisk adapter; runtime.plugin är aktiv.
   custom_gpt:
-    enabled: true
+    enabled: false
     instruction:
       mode: compressed
       max_characters: 8000
@@ -235,6 +263,68 @@ runtime:
       sources:
       - https://help.openai.com/en/articles/8554397-creating-and-editing-gpts-with-actions
       - https://help.openai.com/en/articles/8554407-gpts-in-chatgpt
+  claude:
+    enabled: true
+    role: peer_distribution
+    mode: claude_project
+    project:
+      instructions: project/instructions.md
+      knowledge: project/knowledge
+      runtime_contract: project/runtime-contract.json
+    templates:
+      readme: templates/README.claude.md.tpl
+    validation:
+      require_instructions: true
+      require_runtime_contract: true
+  opencode:
+    enabled: true
+    role: peer_distribution
+    mode: opencode_workspace
+    layout:
+      instructions: AGENTS.md
+      config: opencode.json
+      tools: .opencode/tools
+      runtime_scripts: scripts
+      runtime_contract: .opencode/runtime-contract.json
+      knowledge: knowledge
+    templates:
+      readme: templates/README.opencode.md.tpl
+    skills:
+      enabled: true
+      directory: .opencode/skills
+    validation:
+      require_agents_md: true
+      require_runtime_contract: true
+  plugin:
+    enabled: true
+    role: peer_distribution
+    mode: openai_plugin
+    layout:
+      manifest_file: plugin.json
+      skills: skills
+      references: references
+      assets: assets
+      scripts: scripts
+    templates:
+      readme: templates/README.plugin.md.tpl
+    validation:
+      require_manifest: true
+      require_skill: true
+      require_skill_frontmatter: true
+    compatibility: ready_runtime_dependent
+    web_dependency: required_host_runtime
+    filesystem_read: required_host_runtime
+    filesystem_write: required_host_runtime
+    code_execution: required_host_runtime
+    persistent_state: required_host_runtime
+    mcp_generated: false
+    script_resources: none
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 development:
   plan: docs/development-plan.md
   status: project-status.yaml
@@ -253,24 +343,26 @@ testing:
   framework: unittest + instruction-adherence contracts
   unit_tests: tests
   instruction_adherence: evals/instruction-adherence
-
 build:
   deterministic: true
   create_manifest: true
   create_checksums: true
   build_project_zip: true
   build_chat_zip: true
-  build_custom_gpt_zip: true
-  build_claude_zip: false
-  build_opencode_zip: false
+  build_custom_gpt_zip: false
+  build_claude_project_zip: true
+  build_claude_skills_zip: true
+  build_claude_plugin_zip: true
+  build_opencode_zip: true
   build_plugin_zip: true
-
+  direct_downloads_without_github: true
 runtime_parity:
   model: runtime-parity.yaml
   registered_runtimes:
   - chatgpt_chat
-  - chatgpt_custom
   - claude_project
+  - claude_skills
+  - claude_plugin
   - opencode
   - openai_plugin
   compared_categories:
@@ -279,3 +371,85 @@ runtime_parity:
   - artifact
   - workspace_state
   - tool
+build_system:
+  runtime_target_contract: 2
+  build_script: scripts/build_distributions.py
+  validation_script: scripts/validate_distributions.py
+  targets:
+  - project
+  - chat
+  - claude_project
+  - claude_skills
+  - claude_plugin
+  - opencode
+  - plugin
+  runtime_targets:
+    chat:
+      runtime_id: chatgpt_chat
+      runtime_key: chat_zip
+      builder: chat
+      artifact_type: chat_zip
+      filename_pattern: <project-id>-chat-<version>.zip
+    claude_project:
+      runtime_id: claude_project
+      runtime_key: claude
+      builder: claude
+      artifact_type: claude_project_zip
+      filename_pattern: <project-id>-claude-project-<version>.zip
+    claude_skills:
+      runtime_id: claude_skills
+      runtime_key: claude
+      builder: claude_skills
+      artifact_type: claude_skills_zip
+      filename_pattern: <project-id>-claude-skills-<version>.zip
+    claude_plugin:
+      runtime_id: claude_plugin
+      runtime_key: claude_plugin
+      builder: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
+    opencode:
+      runtime_id: opencode
+      runtime_key: opencode
+      builder: opencode
+      artifact_type: opencode_zip
+      filename_pattern: <project-id>-opencode-<version>.zip
+    plugin:
+      runtime_id: openai_plugin
+      runtime_key: plugin
+      builder: plugin
+      artifact_type: plugin_zip
+      filename_pattern: <project-id>-plugin-<version>.zip
+  output_root: dist
+  working_root: build
+  deterministic_zip: true
+  manifest: true
+  checksums: sha256
+  project_zip_excludes:
+  - build/**
+  - dist/**
+  - .git/**
+  - '**/__pycache__/**'
+  - '**/.pytest_cache/**'
+engine:
+  enabled: false
+skills:
+  contract_version: 1
+  mode: inferred
+  resource_policy: explicit
+  definitions:
+  - id: marknadskartlaggaren
+    name: marknadskartlaggaren
+    description: Aktuell, källbaserad kartläggning av kommersiella och open source-produkter
+      utifrån produkttyp eller behov.
+    references:
+    - knowledge/KNOWLEDGE.md
+    - src/policies/operational-execution-policy.md
+    - src/policies/report-policy.md
+    - src/policies/research-policy.md
+    - src/policies/workflow-policy.md
+    assets:
+    - research-state.yaml
+    - runtime/templates/market-map-report.md
+    scripts: []
+  schema: schemas/skill-contract.schema.json

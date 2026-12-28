@@ -1,36 +1,55 @@
 schema_version: 1
 reference: canonical_contract
 registered_runtimes:
-  - chatgpt_chat
-  - chatgpt_custom
-  - claude_project
-  - opencode
-  - openai_plugin
+- chatgpt_chat
+- claude_project
+- claude_skills
+- claude_plugin
+- opencode
+- openai_plugin
 compared_categories:
-  - behavior
-  - capability
-  - artifact
-  - workspace_state
-  - tool
+- behavior
+- capability
+- artifact
+- workspace_state
+- tool
 runtimes:
   chatgpt_chat:
     suitability: ready
     active: true
-  chatgpt_custom:
-    suitability: reduced
-    active: true
+    compatibility: ready_runtime_dependent
+    host_acceptance: unverified
   claude_project:
     suitability: reduced
-    active: false
+    active: true
+    compatibility: ready_runtime_dependent
+    host_acceptance: unverified
+  claude_skills:
+    suitability: reduced
+    active: true
+    compatibility: ready_runtime_dependent
+    host_acceptance: unverified
+  claude_plugin:
+    suitability: reduced
+    active: true
+    compatibility: ready_runtime_dependent
+    host_acceptance: unverified
   opencode:
     suitability: reduced
-    active: false
+    active: true
+    compatibility: ready_runtime_dependent
+    host_acceptance: unverified
   openai_plugin:
     suitability: ready
     active: true
     compatibility: ready_runtime_dependent
+    host_acceptance: unverified
 notes:
-  - OpenAI Plugin is skills-first and carries canonical behavior, runtime policies, research-state template and report template.
-  - Web research, writable filesystem, code execution and persistent state are required host dependencies for full plugin behavior.
-  - Without persistent state, session-local research may continue but cross-session resume parity must not be claimed.
-  - Without file creation capability, the mandatory Markdown final delivery cannot be completed.
+- OpenAI Plugin is skills-first and carries canonical behavior, runtime policies,
+  research-state template and report template.
+- Web research, writable filesystem, code execution and persistent state are required
+  host dependencies for full plugin behavior.
+- Without persistent state, session-local research may continue but cross-session
+  resume parity must not be claimed.
+- Without file creation capability, the mandatory Markdown final delivery cannot be
+  completed.

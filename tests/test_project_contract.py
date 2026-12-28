@@ -62,9 +62,9 @@ class ProjectContractTests(unittest.TestCase):
         plugin_candidate = candidates["openai_plugin"]
         self.assertEqual(plugin_candidate["suitability"], "ready")
         self.assertTrue(plugin_candidate["activate_by_default"])
-        plugin = cfg["runtime"]["openai_plugin"]
+        plugin = cfg["runtime"]["plugin"]
         self.assertTrue(plugin["enabled"])
-        self.assertEqual(plugin["mode"], "skills_first")
+        self.assertEqual(plugin["mode"], "openai_plugin")
         self.assertEqual(plugin["compatibility"], "ready_runtime_dependent")
         self.assertEqual(plugin["web_dependency"], "required_host_runtime")
         self.assertEqual(plugin["persistent_state"], "required_host_runtime")

@@ -112,3 +112,7 @@ Läs strukturerad researchstatus före progression när den finns. Arbeta med et
 ### Auktoritativ status
 
 När `research-state.yaml` finns går den före chattminne. Om persistent filstatus saknas används researchjournalen i konversationen som fallback. Markera inte arbetet färdigt innan den obligatoriska Markdown-filen faktiskt har skapats och länkats.
+
+## Portabel runtime och researchstatus
+
+Kontrollera att värdmiljön stödjer aktuell webbresearch och filskapande; utan dem får du inte påstå att research eller slutleverans är verifierad. Om en ny kartläggning behöver persistent status, initiera en skrivbar research-state.yaml från den medföljande neutrala mallen (i Skill-assets eller runtime-resurser). Skriv aldrig över en befintlig researchstatus med mallen. Läs och uppdatera uppdragets arbetskopia, inte paketets referensfil. Om persistent filyta saknas, använd researchjournalen som fallback och lova inte återupptagning över sessioner. Rapportmallen och kompletterande policies är stöd, inte obligatoriska filhopp.

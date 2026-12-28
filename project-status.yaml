@@ -4,10 +4,10 @@ project:
   name: Marknadskartläggaren
 plan:
   path: docs/development-plan.md
-  total_steps: 12
+  total_steps: 13
 progress:
-  current_phase: maintenance
-  current_step: 12
+  current_phase: validation
+  current_step: 13
   last_completed_step: 12
   completed_steps:
   - 1
@@ -31,11 +31,12 @@ progress:
 state:
   overall: pass
   blocking_issues: []
-  warnings: []
+  warnings:
+  - Remote CI och funktionell host-acceptans återstår.
 next_step:
   recommended: validate_and_merge
-  title: Validera och mergea OpenAI Plugin
-  reason: "OpenAI Plugin är implementerad enligt GPT Byggaren 1.5.1 som stateful ready_runtime_dependent peer-runtime och ska verifieras av aktuell PR-CI."
+  title: Granska projekt-ZIP och PR-CI
+  reason: Lokala kontrakt och distributioner verifieras; host-acceptans återstår.
 resume:
   supported: true
   required_files:
@@ -44,4 +45,5 @@ resume:
   - docs/development-plan.md
   - STATUS.md
   - PROJECT.md
-  human_readable_status: "Steg 1–12 är fortsatt baslinje. GPT Byggaren 1.5.1-pluginjusteringen är implementerad; webbresearch, skrivbar filyta, code execution och persistent state är explicita hostberoenden."
+  human_readable_status: Migration 1.3.0, kontroll av GitHub CI och host-acceptans
+    återstår.
