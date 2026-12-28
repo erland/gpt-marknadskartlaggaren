@@ -267,3 +267,7 @@ Bildgenerering behövs inte.
 - samtliga aktiva distributions- och releasegates passerar,
 - dokumentationen beskriver 1.5-arkitekturen,
 - projektet är redo att mergeas.
+
+## Steg 13 – GPT Byggaren 1.7.1 (projektversion 1.3.0)
+
+Inventera, uppdatera projektmodell, installera kanonisk motor, bygg sex distributioner, granska dokumentations- och filhygien samt slutverifiera. Steg 1–12 ovan är historisk plan. Nästa gate är GitHub CI och verklig host-acceptans; ingen releasegodkännande utan båda.

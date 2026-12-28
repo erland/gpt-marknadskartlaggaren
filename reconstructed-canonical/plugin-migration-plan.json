@@ -1,0 +1,45 @@
+{
+  "result": "review_required",
+  "source_runtime": "runtime.openai_plugin",
+  "target_runtime": "runtime.plugin",
+  "proposed_config": {
+    "enabled": false,
+    "role": "peer_distribution",
+    "mode": "openai_plugin",
+    "layout": {
+      "manifest_file": "plugin.json",
+      "skills": "skills"
+    },
+    "validation": {
+      "require_manifest": true,
+      "require_skill": true,
+      "require_skill_frontmatter": true
+    }
+  },
+  "source_entrypoint": "skills/marknadskartlaggaren/SKILL.md",
+  "source_entrypoint_exists": false,
+  "source_entrypoint_missing": true,
+  "recovery_sources": [
+    "src/instructions/system.md",
+    "src/instructions/system.md",
+    "knowledge/KNOWLEDGE.md"
+  ],
+  "skill_reconstruction_required": true,
+  "host_capability_dependencies": {
+    "web_dependency": "required_host_runtime",
+    "filesystem_read": "required_host_runtime",
+    "filesystem_write": "required_host_runtime",
+    "code_execution": "required_host_runtime",
+    "persistent_state": "required_host_runtime"
+  },
+  "requires_review": [
+    "Recover missing declared SKILL.md from verified canonical instructions when absent",
+    "Ensure canonical skills map to the original plugin behavior",
+    "Verify optional host tools and capability fallbacks",
+    "Verify Knowledge/resources, plugin template and manifest compatibility",
+    "Run actual Plugin ZIP build, validation and mobile import"
+  ],
+  "legacy_config_preserved": true,
+  "runtime_activated": false,
+  "release_ready": false
+}

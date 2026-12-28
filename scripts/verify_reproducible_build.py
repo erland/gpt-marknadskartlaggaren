@@ -41,7 +41,7 @@ def main() -> int:
         str(ROOT / "scripts" / "build_distributions.py"),
         "--project-root", str(ROOT),
         "--version", str(version),
-        "--targets", "project,chat,custom-gpt,plugin",
+        
     ]
     subprocess.run(cmd, cwd=ROOT, check=True)
     first = snapshot()

@@ -1,33 +1,7 @@
-# STATUS
+# Status – 1.3.0
 
-## Aktuell status
+Migration från 1.2.0 till projektversion 1.3.0 med GPT Byggaren 1.7.1.
 
-**GPT Byggaren 1.5.1 – OpenAI Plugin-justering implementerad och valideras i aktuell PR.**
+Lokal verifiering genom CI-kommandon; se migrationsrapport för omfattning. Alla sex distributioner är byggmål, inte intyg om funktionell värdmiljöparitet. GitHub CI och faktisk host-acceptans återstår före releasegodkännande.
 
-Version **1.0.0** är fortsatt stabil domänbaslinje.
-
-## Slutverifiering
-
-- steg 1–12 verifierade,
-- lint och project hygiene: PASS,
-- unit tests och 21 instruction-adherence-evals: PASS,
-- Chat ZIP, Custom GPT och OpenAI Plugin: valideras i aktuell PR,
-- runtime parity för fem registrerade runtimes: PASS,
-- release-readiness: PASS,
-- CI/release workflow parity: PASS,
-- delivery manifest, checksummor och ZIP-integritet: PASS.
-
-## Runtime-status
-
-Aktiva:
-- ChatGPT Chat
-- ChatGPT Custom
-- OpenAI Plugin – ready / ready_runtime_dependent
-
-Bedömda men inaktiva tills research-, state- och filslutleveransparitet verifierats:
-- Claude Projects
-- OpenCode
-
-## Nästa utvecklingsområde
-
-Pluginjusteringen verifieras av PR-CI inklusive state authority, runtime gates, release readiness och reproducibility. Efter grön CI återgår projektet till förvaltningsläge.
+Nästa steg: granska projekt-ZIP, öppna PR och verifiera CI; installera sedan de distributioner som ska användas och genomför realistiska marknadskartläggningar med research, återupptagning och Markdown-fil.
